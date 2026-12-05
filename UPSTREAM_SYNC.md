@@ -4,9 +4,9 @@ Maintained by the `dwm-upstream-sync` skill. A hint, not the source of truth - t
 
 Upstream: <https://git.suckless.org/dwm>, `upstream/master`.
 Fork point: `cfb8627` - Avoid unsigned integer underflow in drw_text() (2024-10-30)
-High-water mark: `44dbc68` `buttonpress: fix status text click area mismatch` (every row up to and including this one is decided)
+High-water mark: `7283c8c` `check and restrict size hint values` (every row up to and including this one is decided)
 Upstream HEAD when last checked: `1563572` `replace strncpy with snprintf()` (2026-12-05)
-Remaining: `9` (`pending` and `asked` rows)
+Remaining: `8` (`pending` and `asked` rows)
 
 Statuses: `pending` (not looked at yet), `applied` (landed as upstream wrote it, conflicts resolved
 the usual way), `adapted` (landed, but reshaped for the fork), `partial` (part landed, part
@@ -37,7 +37,7 @@ Special handling.
 | 11 | 2026-02-20 | `c3dd6a8` | upstream | more overflow fix in getatomprop() | applied | as-is | `aaba0cf` | Found by subject (earlier sync). Identical diff. |
 | 12 | 2026-03-10 | `2bb919e` | upstream | sendmon: resize fullscreen windows to target monitor | applied | as-is | `7025808` | Found by subject (earlier sync). Identical diff. |
 | 13 | 2026-03-13 | `44dbc68` | upstream | buttonpress: fix status text click area mismatch | skipped | as-is | - | Already in the code (found by reading buttonpress/drawbar): the fork's status2d/statuscmd buttonpress tests `ev->x > selmon->ww - statusw`, and `statusw` is the width `drawstatusbar()` actually draws (text width without lrpad, plus 2), so the click area already matches the visible text. |
-| 14 | 2026-10-16 | `7283c8c` | upstream | check and restrict size hint values | pending | | | |
+| 14 | 2026-10-16 | `7283c8c` | upstream | check and restrict size hint values | applied | as-is | `96c200b` | Clean cherry-pick into the fork's updatesizehints(). No config change. |
 | 15 | 2026-10-16 | `3fdf024` | upstream | ignore malformed ConfigureNotify with width or height <= 0 | pending | | | |
 | 16 | 2026-10-16 | `ce41d34` | upstream | properly NUL terminate ltsymbol | pending | | | |
 | 17 | 2026-10-16 | `d587dd6` | upstream | fix a possible memory leak if a list is empty for XmbTextPropertyToTextList | pending | | | |
