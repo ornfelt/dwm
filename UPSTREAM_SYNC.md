@@ -4,9 +4,9 @@ Maintained by the `dwm-upstream-sync` skill. A hint, not the source of truth - t
 
 Upstream: <https://git.suckless.org/dwm>, `upstream/master`.
 Fork point: `cfb8627` - Avoid unsigned integer underflow in drw_text() (2024-10-30)
-High-water mark: `ce41d34` `properly NUL terminate ltsymbol` (every row up to and including this one is decided)
+High-water mark: `d587dd6` `fix a possible memory leak if a list is empty for XmbTextPropertyToTextList` (every row up to and including this one is decided)
 Upstream HEAD when last checked: `1563572` `replace strncpy with snprintf()` (2026-12-05)
-Remaining: `6` (`pending` and `asked` rows)
+Remaining: `5` (`pending` and `asked` rows)
 
 Statuses: `pending` (not looked at yet), `applied` (landed as upstream wrote it, conflicts resolved
 the usual way), `adapted` (landed, but reshaped for the fork), `partial` (part landed, part
@@ -40,7 +40,7 @@ Special handling.
 | 14 | 2026-10-16 | `7283c8c` | upstream | check and restrict size hint values | applied | as-is | `96c200b` | Clean cherry-pick into the fork's updatesizehints(). No config change. |
 | 15 | 2026-10-16 | `3fdf024` | upstream | ignore malformed ConfigureNotify with width or height <= 0 | applied | as-is | `5137958` | Clean cherry-pick into configurenotify(). |
 | 16 | 2026-10-16 | `ce41d34` | upstream | properly NUL terminate ltsymbol | applied | as-is | `26b2d3a` | Conflict in arrangemon(): the fork's per-tag layout loop (taglayouts / layoutalltags) sits above the strncpy; kept the loop and took upstream's NUL-terminating strncpy below it. createmon() hunk clean. |
-| 17 | 2026-10-16 | `d587dd6` | upstream | fix a possible memory leak if a list is empty for XmbTextPropertyToTextList | pending | | | |
+| 17 | 2026-10-16 | `d587dd6` | upstream | fix a possible memory leak if a list is empty for XmbTextPropertyToTextList | applied | as-is | `92becfc` | Clean cherry-pick into gettextprop(). |
 | 18 | 2026-10-16 | `ebfe671` | upstream | check return value of XGetModifierMapping | pending | | | |
 | 19 | 2026-10-16 | `1d07715` | upstream | print an error if fork failed (resource / process limits) | pending | | | |
 | 20 | 2026-10-16 | `bca7cf2` | upstream | support spawning dmenu with more than 10 monitors | pending | | | |
