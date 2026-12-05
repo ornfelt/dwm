@@ -4,9 +4,9 @@ Maintained by the `dwm-upstream-sync` skill. A hint, not the source of truth - t
 
 Upstream: <https://git.suckless.org/dwm>, `upstream/master`.
 Fork point: `cfb8627` - Avoid unsigned integer underflow in drw_text() (2024-10-30)
-High-water mark: `1d07715` `print an error if fork failed (resource / process limits)` (every row up to and including this one is decided)
+High-water mark: `bca7cf2` `support spawning dmenu with more than 10 monitors` (every row up to and including this one is decided)
 Upstream HEAD when last checked: `1563572` `replace strncpy with snprintf()` (2026-12-05)
-Remaining: `3` (`pending` and `asked` rows)
+Remaining: `2` (`pending` and `asked` rows)
 
 Statuses: `pending` (not looked at yet), `applied` (landed as upstream wrote it, conflicts resolved
 the usual way), `adapted` (landed, but reshaped for the fork), `partial` (part landed, part
@@ -43,7 +43,7 @@ Special handling.
 | 17 | 2026-10-16 | `d587dd6` | upstream | fix a possible memory leak if a list is empty for XmbTextPropertyToTextList | applied | as-is | `92becfc` | Clean cherry-pick into gettextprop(). |
 | 18 | 2026-10-16 | `ebfe671` | upstream | check return value of XGetModifierMapping | applied | as-is | `fc13f34` | Clean cherry-pick into updatenumlockmask(). |
 | 19 | 2026-10-16 | `1d07715` | upstream | print an error if fork failed (resource / process limits) | applied | as-is | `e225308` | Conflict in spawn()'s declarations: the fork's spawn() has its own locals (argv, shargv, err - the command-not-found notification); kept them and added upstream's `pid_t pid`. The fork-failure check went in cleanly. |
-| 20 | 2026-10-16 | `bca7cf2` | upstream | support spawning dmenu with more than 10 monitors | pending | | | |
+| 20 | 2026-10-16 | `bca7cf2` | upstream | support spawning dmenu with more than 10 monitors | applied | as-is | `8bb73be` | Conflict in config.def.h: the fork's dmenucmd uses its own colour names; took `dmenumon[8]` and kept the fork's dmenucmd line. Mirrored `dmenumon[8]` into config.h (its dmenucmd is unchanged and not bound to a key). dwm.c spawn() hunk clean. |
 | 21 | 2026-10-28 | `f08763b` | upstream | setlayout: NUL terminate ltsymbol | pending | | | |
 | 22 | 2026-10-30 | `1563572` | upstream | replace strncpy with snprintf() | pending | | | |
 
